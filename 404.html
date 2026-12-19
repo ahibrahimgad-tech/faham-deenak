@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة غير موجودة · فاهم دينك</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --gold:#C9A24A; --cream:#F7ECD0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
+    background: radial-gradient(120% 100% at 50% 0%, #0C2E64, #02102F 60%, #010A1F);
+    color: var(--cream);
+    font-family: 'Noto Kufi Arabic', 'Segoe UI', system-ui, sans-serif;
+    padding: 2rem;
+  }
+  svg { width: 96px; height: 96px; }
+  h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 1.4rem 0 .5rem; font-weight: 700; }
+  p { color: rgba(247,236,208,.72); margin: 0 0 1.8rem; line-height: 1.9; font-family: 'Noto Naskh Arabic', serif; font-size: 1.05rem; }
+  a {
+    display: inline-block; padding: .8rem 1.7rem; border-radius: 999px; text-decoration: none;
+    background: linear-gradient(180deg, #E8CE8F, #C9A24A); color: #08183A; font-weight: 700; font-size: .95rem;
+  }
+</style>
+</head>
+<body>
+  <div>
+    <svg viewBox="0 0 100 100" fill="none" stroke="#C9A24A" stroke-width="1.6" aria-hidden="true">
+      <path d="M50 6 68 20 90 27 80 50 90 73 68 80 50 94 32 80 10 73 20 50 10 27 32 20Z"/>
+      <path d="M50 24 66 50 50 76 34 50Z"/>
+      <circle cx="50" cy="50" r="6"/>
+    </svg>
+    <h1>الصفحة غير موجودة</h1>
+    <p>الرابط اللي فتحته مش موجود في الموقع.</p>
+    <a id="home" href="../">العودة إلى الصفحة الرئيسية</a>
+  </div>
+  <script>
+    // على GitHub Pages (مستودع داخل حساب) الجذر هو /اسم-المستودع/
+    (function () {
+      var seg = location.pathname.split('/')[1];
+      document.getElementById('home').setAttribute('href', seg ? '/' + seg + '/' : '/');
+    })();
+  </script>
+</body>
+</html>
