@@ -459,3 +459,72 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-2); outlin
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------------- كروت الأقسام: صورة + اسم + وصف ---------------- */
+.sec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem .9rem; }
+.sec-card { display: flex; }
+.sec-btn {
+  display: flex; flex-direction: column; gap: .5rem; width: 100%;
+  padding: .6rem .6rem .85rem; border-radius: 18px; text-align: start;
+  background: linear-gradient(180deg, #FFFDF6, #F6E9CD);
+  border: 1px solid rgba(140, 108, 42, .32);
+  box-shadow: 0 12px 26px -18px rgba(80, 55, 0, .55);
+  font: inherit; color: inherit; cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.sec-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -20px rgba(80, 55, 0, .7); border-color: rgba(140, 108, 42, .5); }
+.sec-shot { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #0A1B3A; }
+.sec-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.sec-icon { display: flex; align-items: center; justify-content: center; height: 54px; }
+.sec-icon svg { width: 26px; height: 26px; color: var(--gold-3); }
+.sec-name { font-family: var(--font-head); font-size: .9rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.sec-desc {
+  font-size: .8rem; line-height: 1.65; color: var(--ink-3); margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sec-badge {
+  position: absolute; inset-block-start: .4rem; inset-inline-start: .4rem;
+  font-family: var(--font-head); font-size: .6rem; color: #3B2E10;
+  background: rgba(247, 236, 208, .94); border: 1px solid rgba(140, 108, 42, .45);
+  border-radius: 999px; padding: .1rem .45rem;
+}
+.sec-badge--inline { position: static; display: inline-block; align-self: flex-start; margin-top: .1rem; }
+
+@media (max-width: 1080px) { .sec-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 780px) {
+  .sec-grid { grid-template-columns: repeat(2, 1fr); gap: .9rem .7rem; }
+  .sec-btn { padding: .5rem .5rem .7rem; border-radius: 16px; }
+  .sec-name { font-size: .84rem; }
+  .sec-desc { font-size: .76rem; line-height: 1.6; }
+}
+@media (max-width: 380px) { .sec-grid { grid-template-columns: 1fr; } }
+
+/* ---------------- لايت بوكس صورة القسم ---------------- */
+body.lb-open { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.lb[hidden] { display: none; }
+.lb-backdrop { position: absolute; inset: 0; background: rgba(1, 8, 22, .84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb-figure {
+  position: relative; margin: 0; max-width: min(94vw, 430px); max-height: 92vh; overflow: auto;
+  background: #071A3E; border: 1px solid rgba(201, 162, 74, .35); border-radius: 20px;
+  padding: .7rem .7rem 1rem; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
+}
+.lb-img { display: block; width: 100%; border-radius: 14px; }
+.lb-img[hidden] { display: none; }
+.lb-cap { padding: .85rem .4rem 0; }
+.lb-title { font-family: var(--font-head); font-weight: 600; color: var(--cream); margin: 0 0 .4rem; font-size: 1.02rem; }
+.lb-desc { font-size: .9rem; line-height: 1.85; color: rgba(247, 236, 208, .84); margin: 0; }
+.lb-desc[hidden] { display: none; }
+.lb-close {
+  position: absolute; inset-block-start: .45rem; inset-inline-end: .45rem; width: 34px; height: 34px;
+  border-radius: 50%; background: rgba(2, 16, 47, .8); color: var(--cream);
+  border: 1px solid rgba(201, 162, 74, .45); font-size: 1.15rem; line-height: 1; cursor: pointer;
+}
+.lb-nav {
+  position: absolute; inset-block-start: 38%; width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(2, 16, 47, .82); color: var(--gold-2);
+  border: 1px solid rgba(201, 162, 74, .45); font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.lb-prev { inset-inline-start: .5rem; }
+.lb-next { inset-inline-end: .5rem; }
+.lb-nav:hover, .lb-close:hover { background: rgba(11, 42, 94, .92); }

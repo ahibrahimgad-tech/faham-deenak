@@ -80,3 +80,56 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* لايت بوكس صور الأقسام */
+(function () {
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".sec-btn"));
+  if (!cards.length) return;
+  var img = lb.querySelector(".lb-img");
+  var title = lb.querySelector(".lb-title");
+  var desc = lb.querySelector(".lb-desc");
+  var closeBtn = lb.querySelector(".lb-close");
+  var idx = -1;
+  var lastFocus = null;
+
+  function show(i) {
+    idx = (i + cards.length) % cards.length;
+    var c = cards[idx];
+    var name = c.getAttribute("data-name") || "";
+    var text = c.getAttribute("data-desc") || "";
+    var full = c.getAttribute("data-full") || "";
+    title.textContent = name;
+    if (text) { desc.textContent = text; desc.hidden = false; } else { desc.textContent = ""; desc.hidden = true; }
+    if (full) { img.hidden = false; img.alt = "شاشة قسم " + name; img.src = full; }
+    else { img.hidden = true; img.removeAttribute("src"); }
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function hide() {
+    lb.hidden = true;
+    document.body.classList.remove("lb-open");
+    img.removeAttribute("src");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  cards.forEach(function (c, i) {
+    c.addEventListener("click", function () { lastFocus = c; show(i); });
+  });
+
+  lb.addEventListener("click", function (e) {
+    if (e.target.closest("[data-lb-close]")) { hide(); return; }
+    if (e.target.closest(".lb-prev")) { show(idx - 1); return; }
+    if (e.target.closest(".lb-next")) { show(idx + 1); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") hide();
+    else if (e.key === "ArrowLeft") show(idx + 1);
+    else if (e.key === "ArrowRight") show(idx - 1);
+  });
+})();
