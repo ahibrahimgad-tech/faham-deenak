@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#02102F">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فاهم دينك">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>@font-face{font-family:'KufiCard';src:url('fonts/NotoKufiArabic-Regular.ttf') format('truetype')}</style>
+<title>فاهم دينك</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="web.css">
+<script>
+/* diagnostics stay in the log; nothing about a failure is drawn on screen */
+window.__fdErrors = [];
+window.fdFail = function (where, err) {
+  try { window.__fdErrors.push(where + ': ' + String((err && (err.message || err.stack)) || err || '')); } catch (e) {}
+};
+window.onerror = function (m, u, l, c) { window.fdFail('error', m + (l ? ' @' + l + ':' + c : '')); return false; };
+</script>
+
+</head>
+<body>
+
+<!-- ================= SPLASH ================= -->
+<section class="screen navy on" id="scr-splash">
+  <div class="splash">
+    <img src="img/logo.png" alt="فاهم دينك">
+    <div class="splash-name">فاهم دينك</div>
+    <div class="rule"></div>
+    <div class="splash-tag">قرآن · أذكار · مواقيت الصلاة</div>
+    <div class="splash-foot">يعمل بدون إنترنت</div>
+  </div>
+</section>
+
+<!-- ================= HOME ================= -->
+<section class="screen cream" id="scr-home">
+  <div class="body" id="home-body"></div>
+</section>
+
+<!-- ================= PRAYER ================= -->
+<section class="screen cream" id="scr-more">
+  <div class="body" id="more-body"></div>
+</section>
+
+<!-- ================= PRAYER ================= -->
+<section class="screen cream" id="scr-prayer">
+  <div class="body" id="prayer-body"></div>
+</section>
+
+<!-- ================= QIBLA ================= -->
+<section class="screen navy" id="scr-qibla">
+  <div class="body" id="qibla-body"></div>
+</section>
+
+<!-- ================= QURAN LIST ================= -->
+<section class="screen cream" id="scr-quran">
+  <div class="body" id="quran-body"></div>
+</section>
+
+<!-- ================= SURAH READER ================= -->
+<section class="screen navy" id="scr-surah">
+  <div class="body" id="surah-body"></div>
+</section>
+
+<!-- ================= LISTEN ================= -->
+<section class="screen cream" id="scr-listen">
+  <div class="body" id="listen-body"></div>
+</section>
+
+<!-- ================= ADHKAR LIST ================= -->
+<section class="screen cream" id="scr-adhkar">
+  <div class="body" id="adhkar-body"></div>
+</section>
+
+<!-- ================= ADHKAR CHAPTER ================= -->
+<section class="screen cream" id="scr-chapter">
+  <div class="body" id="chapter-body"></div>
+</section>
+
+<!-- ================= TASBIH ================= -->
+<section class="screen navy" id="scr-tasbih">
+  <div class="body" id="tasbih-body"></div>
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+<section class="screen cream" id="scr-arbain">
+  <div class="body" id="arbain-body"></div>
+</section>
+
+<section class="screen cream" id="scr-khatma">
+  <div class="body" id="khatma-body"></div>
+</section>
+<section class="screen cream" id="scr-qada">
+  <div class="body" id="qada-body"></div>
+</section>
+<section class="screen cream" id="scr-hadith">
+  <div class="body" id="hadith-body"></div>
+</section>
+<section class="screen cream" id="scr-hifz">
+  <div class="body" id="hifz-body"></div>
+</section>
+
+<section class="screen cream" id="scr-wird">
+  <div class="body" id="wird-body"></div>
+</section>
+
+<section class="screen cream" id="scr-fadl">
+  <div class="body" id="fadl-body"></div>
+</section>
+
+<section class="screen cream" id="scr-asma">
+  <div class="body" id="asma-body"></div>
+</section>
+
+<section class="screen cream" id="scr-city">
+  <div class="body" id="city-body"></div>
+</section>
+
+<section class="screen cream" id="scr-zakat">
+  <div class="body" id="zakat-body"></div>
+</section>
+
+<section class="screen cream" id="scr-hijri">
+  <div class="body" id="hijri-body"></div>
+</section>
+
+<section class="screen cream" id="scr-about">
+  <div class="body" id="about-body"></div>
+</section>
+
+
+<!-- ================= TRACK ================= -->
+<section class="screen cream" id="scr-track">
+  <div class="body" id="track-body"></div>
+</section>
+
+<!-- ================= FAVOURITES ================= -->
+<section class="screen cream" id="scr-fav">
+  <div class="body" id="fav-body"></div>
+</section>
+
+<!-- ================= LEARN ================= -->
+<section class="screen cream" id="scr-ibtihal">
+  <div class="body" id="ibtihal-body"></div>
+</section>
+
+<section class="screen cream" id="scr-search">
+  <div class="body" id="search-body"></div>
+</section>
+
+<section class="screen cream" id="scr-cal">
+  <div class="body" id="cal-body"></div>
+</section>
+
+<section class="screen cream" id="scr-fast">
+  <div class="body" id="fast-body"></div>
+</section>
+
+<section class="screen cream" id="scr-notif">
+  <div class="body" id="notif-body"></div>
+</section>
+
+<section class="screen cream" id="scr-radio">
+  <div class="body" id="radio-body"></div>
+</section>
+
+<section class="screen cream" id="scr-worship">
+  <div class="body" id="worship-body"></div>
+</section>
+
+<section class="screen cream" id="scr-wudu">
+  <div class="body" id="wudu-body"></div>
+</section>
+
+<section class="screen cream" id="scr-update">
+  <div class="body" id="update-body"></div>
+</section>
+
+<section class="screen cream" id="scr-salah">
+  <div class="body" id="salah-body"></div>
+</section>
+
+<section class="screen cream" id="scr-library">
+  <div class="body" id="library-body"></div>
+</section>
+
+<section class="screen cream" id="scr-book">
+  <div class="body" id="book-body"></div>
+</section>
+
+<section class="screen cream" id="scr-learn">
+  <div class="body" id="learn-body"></div>
+</section>
+
+<section class="screen cream" id="scr-lesson">
+  <div class="body" id="lesson-body"></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="screen cream" id="scr-settings">
+  <div class="body" id="settings-body"></div>
+</section>
+
+<!-- ================= MORE SHEET ================= -->
+
+<!-- ================= TAFSIR SHEET ================= -->
+<div class="sheet-wrap" id="tsheet">
+  <div class="sheet tsheet">
+    <div class="tsheet-h" id="tsheet-h">التفسير</div>
+    <div class="tsheet-src" id="tsheet-src"></div>
+    <div class="tsheet-body" id="tsheet-body"></div>
+    <button class="chip" id="tsheet-share" style="margin:6px auto 0;display:none;color:var(--goldd)">شارك الآية كبطاقة</button>
+    <button class="sheet-c" onclick="closeTafsir()">إغلاق</button>
+  </div>
+</div>
+<div class="sheet-wrap" id="sheet">
+  <div class="sheet">
+    <div class="sheet-h">المزيد</div>
+    <button class="sheet-i" data-go="track">تتبع الصلوات</button>
+    <button class="sheet-i" data-go="fav">الآيات المفضلة</button>
+    <button class="sheet-i" data-go="listen">الاستماع للقرآن</button>
+    <button class="sheet-i" data-go="library">المكتبة</button>
+    <button class="sheet-i" data-go="ibtihal">الابتهالات</button>
+    <button class="sheet-i" data-go="learn">تعلّم</button>
+    <button class="sheet-i" data-go="settings">الإعدادات</button>
+    <button class="sheet-i" data-go="tasbih">المسبحة</button>
+    <button class="sheet-i" id="btn-city">تغيير المدينة</button>
+    <button class="sheet-i" data-go="about">عن التطبيق</button>
+    <button class="sheet-c" onclick="closeSheet()">إغلاق</button>
+  </div>
+</div>
+
+<!-- ================= MENU: the twelve sections ================= -->
+<div class="sheet-wrap menuwrap" id="menu">
+  <div class="menufull">
+    <div class="mh"><h2>كل الأقسام</h2><button class="burg" id="menu-close"><i></i><i></i><i></i></button></div>
+    <div class="mgroup"><div class="gh">القرآن والذكر</div><div class="mgrid" id="mgrid-1"></div></div>
+    <div class="mgroup"><div class="gh">العلم والمكتبة</div><div class="mgrid" id="mgrid-2"></div></div>
+    <div class="mfoot"><button class="mfbtn" id="menu-about">عن التطبيق</button><button class="mfbtn" id="menu-city">تغيير المدينة</button></div>
+  </div>
+</div>
+
+<!-- ================= AYAH SHEET (tafsir / bookmark) ================= -->
+<div class="sheet-wrap" id="aysheet">
+  <div class="sheet">
+    <div class="sheet-h" id="aysheet-h">الآية</div>
+    <div class="tiny muted" id="aysheet-v" style="padding:0 4px 10px;line-height:1.9"></div>
+    <button class="sheet-i" id="aysheet-tafsir">التفسير</button>
+    <button class="sheet-i" id="aysheet-mark">ضع علامة عند هذه الآية</button>
+    <button class="sheet-c" onclick="closeAyah()">إغلاق</button>
+  </div>
+</div>
+
+<!-- ================= CITY PICKER ================= -->
+<div class="sheet-wrap" id="citysheet">
+  <div class="sheet">
+    <div class="sheet-h">اختر المدينة</div>
+    <button class="sheet-i" id="btn-gps">استخدم موقعي الحالي</button>
+    <div class="citylist" id="citylist"></div>
+    <button class="sheet-c" onclick="closeCity()">إغلاق</button>
+  </div>
+</div>
+
+<!-- ================= NAV ================= -->
+
+<!-- ================= AUDIO PLAYER ================= -->
+<div class="fdplayer" id="fdplayer">
+  <button class="fp-btn" id="fp-toggle">▶</button>
+  <div class="fp-meta"><div class="fp-t" id="fp-title"></div><div class="fp-s" id="fp-sub"></div><div class="fp-time" id="fp-time"></div></div>
+  <button class="fp-x" id="fp-close">✕</button>
+  <div class="fp-bar" id="fp-bar"><i id="fp-progress"></i></div>
+</div>
+<div class="sheet-wrap" id="upd-prompt">
+  <div class="sheet">
+    <div class="sheet-h" id="upd-prompt-h">فيه نسخة جديدة</div>
+    <div class="tiny muted" id="upd-prompt-b" style="line-height:1.95"></div>
+    <button class="sheet-c" id="upd-prompt-go">نزّل التحديث</button>
+    <button class="sheet-c" id="upd-prompt-later" style="background:none;color:var(--goldd);border:1px solid rgba(var(--gold-rgb),.5);margin-top:8px">بعدين</button>
+  </div>
+</div>
+
+<nav class="tab" id="tabbar">
+  <button class="it" data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+  <button class="it" data-go="quran"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 3v15"/></svg><span>القرآن</span></button>
+  <button class="it" data-go="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="18" cy="14" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="6.5" cy="14" r="1.6"/><circle cx="7" cy="8" r="1.6"/></svg><span>المسبحة</span></button>
+  <button class="it" data-go="prayer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg><span>المواقيت</span></button>
+  <button class="it" data-go="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>المزيد</span></button>
+</nav>
+
+<script src="data/quran.js"></script>
+<script src="data/ayahloc.js"></script>
+<script src="data/ayahhot.js"></script>
+<script src="data/names99.js"></script>
+<script src="data/asma_maani.js"></script>
+<script src="data/arbain.js"></script>
+<script src="data/adhkar.js"></script>
+<script src="data/learn.js"></script>
+<script src="data/ibtihal.js"></script>
+<script src="data/wudu_art.js"></script>
+<script src="data/steps.js"></script>
+<script src="data/cities.js"></script>
+<script src="data/surahpages.js"></script>
+<script src="vendor/adhan.umd.min.js"></script>
+<script src="bridge-web.js"></script>
+<script src="app.js"></script>
+<script src="web-note.js"></script>
+
+<!-- the printed-page reader: full screen, drawn over the app shell -->
+<div id="reader" aria-hidden="true">
+  <div id="rd-stage">
+    <div id="rd-page"><img id="rd-img" alt="صفحة المصحف"><div id="rd-hot"></div></div>
+  </div>
+  <div id="rd-top"></div>
+  <div id="rd-bottom"></div>
+</div>
+<script>
+/* تسجيل عامل الخدمة: الملفات الأساسية تُحفظ للعمل بلا إنترنت */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* إضافات الويب فقط (لا تمسّ نسخة أندرويد): احترام المناطق الآمنة في الآيفون
+   — الشريط السفلي فوق مؤشّر الصفحة الرئيسية، والمحتوى لا يدخل تحت الشريط. */
+:root {
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+.tab {
+  height: calc(68px + var(--safe-b));
+  padding-bottom: var(--safe-b);
+}
+
+.screen {
+  padding-bottom: calc(86px + var(--safe-b));
+  /* مع viewport-fit=cover يمتد المحتوى تحت شريط الحالة في الآيفون، فنُزيله */
+  padding-top: var(--safe-t);
+}
+
+/* الشاشات المليانة (المصحف، السبلاش) لا تحتاج الحشو السفلي */
+#scr-splash { padding-bottom: 0; }
+
+/* شريط الحالة: التطبيق المثبّت يبدأ أسفل الشريط (status-bar-style=default)،
+   فلا حاجة لحشو علوي إضافي */
+
+/* على الآيفون: منع التكبير عند الكتابة في الحقول */
+input, textarea, select { font-size: 16px; }
+
+/* زر المشاركة/الرابط داخل التطبيق لا يفتح نافذة فارغة */
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: contain; }

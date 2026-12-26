@@ -1,0 +1,18 @@
+{
+  "name": "فاهم دينك",
+  "short_name": "فاهم دينك",
+  "description": "قرآن كريم ومصحف، مواقيت الصلاة، أذكار، مكتبة، أسماء الله الحسنى، مسبحة، وتتبع الصلوات — يعمل بدون إنترنت بعد أول فتح.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#02102F",
+  "theme_color": "#02102F",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
