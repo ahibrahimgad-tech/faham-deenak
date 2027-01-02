@@ -589,3 +589,4 @@ body.lb-open { overflow: hidden; }
   .video-copy .section-sub { margin-inline: auto; }
   .video-frame { width: min(100%, 17.5rem); }
 }
+.sec-more { display: block; font-size: .72rem; line-height: 1.55; color: #7A6636; margin-top: -.15rem; }
