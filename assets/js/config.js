@@ -13,19 +13,19 @@ window.FAHAM_CONFIG = {
   /* لينك التحميل النهائي (صيغة GitHub Releases الموثّقة):
      https://github.com/<USER>/<REPO>/releases/latest/download/<اسم-الملف>.apk
      مهم: نفس اسم الملف المرفوع في الإصدار بالحرف. */
-  apkUrl: "https://github.com/ahibrahimgad-tech/faham-deenak/releases/download/v3.34/faham-deenak-3.34.apk",
+  apkUrl: "https://github.com/ahibrahimgad-tech/faham-deenak/releases/download/v3.36/faham-deenak-3.36.apk",
 
   /* صفحة الإصدارات كلها. سيبها فاضية وهيختفي اللينك من صفحة التحميل. */
   releasesUrl: "https://github.com/ahibrahimgad-tech/faham-deenak/releases",
 
   /* بيانات النسخة اللي تظهر في بطاقة التحميل. أي خانة فاضية
      هيظهر مكانها «يُعلن عند الاعتماد» بدل رقم مخترع. */
-  version: "3.34",
-  apkName: "faham-deenak-3.34.apk",          // مثال: "faham-deenak-1.0.apk"
-  apkSize: "49,892,256 بايت",          // مثال: "6.4 ميجابايت"
+  version: "3.36",
+  apkName: "faham-deenak-3.36.apk",          // مثال: "faham-deenak-1.0.apk"
+  apkSize: "93,909,753 بايت",          // مثال: "6.4 ميجابايت"
   minAndroid: "أندرويد 8.0 فأحدث (API 26)",       // مثال: "أندرويد 8 وأحدث"
-  releaseDate: "1 يناير 2027",      // مثال: "20 ديسمبر 2026"
-  sha256: "13d074e4926f1bb3a338e88382788fa27688a6fa99b58554909ae5597f8589e3",           // sha256sum faham-deenak-1.0.apk
+  releaseDate: "2 يناير 2027",      // مثال: "20 ديسمبر 2026"
+  sha256: "ec46993bfa18e01949efbfbe2e97180574c6acf470255cf57e6fc1ffd9740e12",           // sha256sum faham-deenak-1.0.apk
 
   /* نصوص الحالة اللي تظهر للزائر */
   pendingNote: "النسخة قيد المراجعة. لينك التحميل يظهر هنا بعد اعتمادها.",
