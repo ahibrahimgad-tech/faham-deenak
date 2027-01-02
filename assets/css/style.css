@@ -550,3 +550,42 @@ body.lb-open { overflow: hidden; }
 .lb-prev { inset-inline-start: .5rem; }
 .lb-next { inset-inline-end: .5rem; }
 .lb-nav:hover, .lb-close:hover { background: rgba(11, 42, 94, .92); }
+
+/* ===== فيديو التعريف (الصفحة الرئيسية) ===== */
+.video-band {
+  position: relative;
+  padding: clamp(2rem, 4vw, 3.2rem) 0 clamp(2.2rem, 4vw, 3.4rem);
+  background: radial-gradient(110% 90% at 20% 0%, #0B2A5E 0%, #02102F 60%, #010A1F 100%);
+  border-top: 1px solid rgba(201, 162, 74, .18);
+}
+.video-inner { display: grid; grid-template-columns: 1fr auto; gap: clamp(1.6rem, 4vw, 3rem); align-items: center; }
+.video-copy h2 { font-size: clamp(1.45rem, 3.2vw, 2.1rem); color: var(--cream); margin: .6rem 0 0; }
+.video-copy h2::after {
+  content: ""; display: block; width: 110px; height: 9px; margin: .85rem 0 0;
+  background: linear-gradient(90deg, rgba(201, 162, 74, .8), transparent);
+}
+.video-copy .section-sub { max-width: 34rem; margin-inline-start: 0; }
+.video-meta { font-family: var(--font-head); font-size: .78rem; color: rgba(247, 236, 208, .62); margin: 1rem 0 0; }
+.video-frame {
+  width: min(100%, 20rem); padding: 8px; border-radius: 28px;
+  background: linear-gradient(180deg, #0D2E66, #05122B);
+  border: 1px solid rgba(201, 162, 74, .38);
+  box-shadow: 0 26px 56px -26px rgba(0, 0, 0, .9);
+}
+.video-frame video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  object-fit: contain; border-radius: 21px; background: #04122B;
+}
+@media (max-width: 900px) {
+  .video-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .video-copy h2::after {
+    margin-inline: auto;
+    background:
+      radial-gradient(circle at center, var(--gold) 0 3px, transparent 3.5px),
+      linear-gradient(90deg, transparent, rgba(201, 162, 74, .75), transparent);
+    background-repeat: no-repeat; background-position: center, center;
+    background-size: 110px 9px, 110px 1px;
+  }
+  .video-copy .section-sub { margin-inline: auto; }
+  .video-frame { width: min(100%, 17.5rem); }
+}
